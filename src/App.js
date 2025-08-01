@@ -1,25 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import ProductListPage from './components/ProductListPage';
+import ProductDetailPage from './components/ProductDetailPage';
+import './index.css'; // Import the CSS file
 
-function App() {
+const App = () => {
+  const [currentView, setCurrentView] = useState('products');
+  const [selectedProductId, setSelectedProductId] = useState(null);
+
+  const handleProductClick = (productId) => {
+    setSelectedProductId(productId);
+    setCurrentView('detail');
+  };
+
+  const handleBackClick = () => {
+    setCurrentView('products');
+    setSelectedProductId(null);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      {currentView === 'products' ? (
+        <ProductListPage onProductClick={handleProductClick} />
+      ) : (
+        <ProductDetailPage 
+          productId={selectedProductId} 
+          onBackClick={handleBackClick} 
+        />
+      )}
     </div>
   );
-}
+};
 
 export default App;
